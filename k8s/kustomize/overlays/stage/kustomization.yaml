@@ -1,0 +1,61 @@
+resources:
+  - ../../base
+replicas:
+  - name: auth-service
+    count: 2
+  - name: accounts-service
+    count: 2
+  - name: ledger-service
+    count: 2
+  - name: payments-service
+    count: 2
+  - name: kyc-service
+    count: 2
+  - name: loans-service
+    count: 2
+  - name: cards-service
+    count: 2
+  - name: limits-service
+    count: 2
+  - name: audit-service
+    count: 2
+  - name: reports-service
+    count: 2
+  - name: fraud-service
+    count: 2
+images:
+  - name: bank/auth-service
+    newName: <ECR_REPO>/auth-service
+    newTag: stage
+  - name: bank/accounts-service
+    newName: <ECR_REPO>/accounts-service
+    newTag: stage
+  - name: bank/ledger-service
+    newName: <ECR_REPO>/ledger-service
+    newTag: stage
+  - name: bank/payments-service
+    newName: <ECR_REPO>/payments-service
+    newTag: stage
+  - name: bank/kyc-service
+    newName: <ECR_REPO>/kyc-service
+    newTag: stage
+  - name: bank/loans-service
+    newName: <ECR_REPO>/loans-service
+    newTag: stage
+  - name: bank/cards-service
+    newName: <ECR_REPO>/cards-service
+    newTag: stage
+  - name: bank/limits-service
+    newName: <ECR_REPO>/limits-service
+    newTag: stage
+  - name: bank/audit-service
+    newName: <ECR_REPO>/audit-service
+    newTag: stage
+  - name: bank/reports-service
+    newName: <ECR_REPO>/reports-service
+    newTag: stage
+  - name: bank/fraud-service
+    newName: <ECR_REPO>/fraud-service
+    newTag: stage
+patches:
+  - path: patch-config.yaml

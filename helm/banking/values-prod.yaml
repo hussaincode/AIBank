@@ -1,0 +1,8 @@
+replicas: 3
+image:
+  tag: prod
+secrets:
+  enabled: true
+ingress:
+  tls:
+    enabled: true

@@ -1,0 +1,43 @@
+server:
+  port: 8080
+spring:
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/payments_service}
+    username: ${DB_USER:bank}
+    password: ${DB_PASSWORD:bank}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+security:
+  jwt:
+    secret: ${JWT_SECRET:devsecret}
+    issuer: ${JWT_ISSUER:bank-auth}
+    audience: ${JWT_AUDIENCE:bank-services}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+services:
+  accounts-base-url: ${ACCOUNTS_URL:http://accounts-service}
+  ledger-base-url: ${LEDGER_URL:http://ledger-service}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+outbox:
+  topic: ${OUTBOX_TOPIC:bank.outbox}
+
+saga:
+  poll-ms: ${SAGA_POLL_MS:3000}

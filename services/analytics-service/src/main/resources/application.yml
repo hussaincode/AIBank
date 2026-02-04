@@ -1,0 +1,42 @@
+server:
+  port: 8080
+security:
+  jwt:
+    secret: ${JWT_SECRET:devsecret}
+    issuer: ${JWT_ISSUER:bank-auth}
+    audience: ${JWT_AUDIENCE:bank-services}
+services:
+  accounts-base-url: ${ACCOUNTS_URL:http://accounts-service}
+  loans-base-url: ${LOANS_URL:http://loans-service}
+  limits-base-url: ${LIMITS_URL:http://limits-service}
+  payments-base-url: ${PAYMENTS_URL:http://payments-service}
+  kyc-base-url: ${KYC_URL:http://kyc-service}
+  cards-base-url: ${CARDS_URL:http://cards-service}
+  fraud-base-url: ${FRAUD_URL:http://fraud-service}
+  reports-base-url: ${REPORTS_URL:http://reports-service}
+  audit-base-url: ${AUDIT_URL:http://audit-service}
+  ledger-base-url: ${LEDGER_URL:http://ledger-service}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+spring:
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/analytics_service}
+    username: ${DB_USER:bank}
+    password: ${DB_PASSWORD:bank}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+analytics:
+  cache-ttl-seconds: ${CACHE_TTL_SECONDS:60}

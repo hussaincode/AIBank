@@ -1,0 +1,8 @@
+replicas: 2
+image:
+  tag: stage
+secrets:
+  enabled: true
+ingress:
+  tls:
+    enabled: false

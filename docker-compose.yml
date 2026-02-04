@@ -1,0 +1,159 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bank
+      POSTGRES_PASSWORD: bank
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+  auth-service:
+    build: ./services/auth-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/auth_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8081:8080"
+
+  accounts-service:
+    build: ./services/accounts-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/accounts_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8082:8080"
+
+  ledger-service:
+    build: ./services/ledger-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/ledger_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8083:8080"
+
+  payments-service:
+    build: ./services/payments-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/payments_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8084:8080"
+
+  kyc-service:
+    build: ./services/kyc-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/kyc_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8085:8080"
+
+  loans-service:
+    build: ./services/loans-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/loans_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8086:8080"
+
+  cards-service:
+    build: ./services/cards-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/cards_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8087:8080"
+
+  limits-service:
+    build: ./services/limits-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/limits_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8088:8080"
+
+  audit-service:
+    build: ./services/audit-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/audit_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8089:8080"
+
+  reports-service:
+    build: ./services/reports-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/reports_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8090:8080"
+
+  fraud-service:
+    build: ./services/fraud-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/fraud_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8091:8080"
+
+  analytics-service:
+    build: ./services/analytics-service
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/analytics_service
+      DB_USER: bank
+      DB_PASSWORD: bank
+      JWT_SECRET: devsecret
+    depends_on:
+      - postgres
+    ports:
+      - "8092:8080"
+
+volumes:
+  pgdata:

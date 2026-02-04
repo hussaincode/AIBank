@@ -1,0 +1,58 @@
+image:
+  registry: <ECR_REPO>
+  tag: latest
+
+replicas: 2
+
+jwt:
+  secret: change-me
+  issuer: bank-auth
+  audience: bank-services
+
+postgres:
+  image: postgres:16
+  storage: 20Gi
+  user: bank
+  password: bank
+
+ingress:
+  enabled: true
+  className: nginx
+  host: bank.example.com
+  tls:
+    enabled: false
+    clusterIssuer: letsencrypt-prod
+    secretName: bank-tls
+
+services:
+  - name: auth-service
+    path: /auth
+  - name: accounts-service
+    path: /accounts
+  - name: ledger-service
+    path: /ledger
+  - name: payments-service
+    path: /payments
+  - name: kyc-service
+    path: /kyc
+  - name: loans-service
+    path: /loans
+  - name: cards-service
+    path: /cards
+  - name: limits-service
+    path: /limits
+  - name: audit-service
+    path: /audit
+  - name: reports-service
+    path: /reports
+  - name: fraud-service
+    path: /fraud
+  - name: analytics-service
+    path: /analytics
+
+
+secrets:
+  enabled: false
+  sslKeystorePassword: change-me
+  sslTruststorePassword: change-me
+

@@ -1,0 +1,17 @@
+resources:
+  - ../../namespace.yaml
+  - ../../config.yaml
+  - ../../postgres/postgres.yaml
+  - ../../ingress.yaml
+  - ../../services/auth-service.yaml
+  - ../../services/accounts-service.yaml
+  - ../../services/ledger-service.yaml
+  - ../../services/payments-service.yaml
+  - ../../services/kyc-service.yaml
+  - ../../services/loans-service.yaml
+  - ../../services/cards-service.yaml
+  - ../../services/limits-service.yaml
+  - ../../services/audit-service.yaml
+  - ../../services/reports-service.yaml
+  - ../../services/fraud-service.yaml
+  - ../../services/analytics-service.yaml

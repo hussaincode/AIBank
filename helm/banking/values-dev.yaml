@@ -1,0 +1,8 @@
+replicas: 1
+image:
+  tag: dev
+secrets:
+  enabled: false
+ingress:
+  tls:
+    enabled: false

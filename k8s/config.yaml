@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bank-config
+  namespace: banking
+data:
+  DB_USER: bank
+  DB_PASSWORD: bank
+  JWT_SECRET: change-me
+  JWT_ISSUER: bank-auth
+  JWT_AUDIENCE: bank-services
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: banking
+data:
+  init.sql: |
+    CREATE DATABASE auth_service;
+    CREATE DATABASE accounts_service;
+    CREATE DATABASE ledger_service;
+    CREATE DATABASE payments_service;
+    CREATE DATABASE kyc_service;
+    CREATE DATABASE loans_service;
+    CREATE DATABASE cards_service;
+    CREATE DATABASE limits_service;
+    CREATE DATABASE audit_service;
+    CREATE DATABASE reports_service;
+    CREATE DATABASE fraud_service;
